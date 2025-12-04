@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teorema de Divergencia de Gauss - Presentación Completa</title>
+    
+    <!-- Librerías -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+    <style>
+        /* --- ESTILOS GENERALES (IEEE/Científico) --- */
+        :root {
+            --ieee-blue: #002855; 
+            --ieee-light-blue: #00629B;
+            --bg-grid: #e5e5e5;
+            --text-main: #191919;
+            --text-light: #555555;
+            --accent-red: #D32F2F;
+            --accent-green: #2E7D32;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Helvetica Neue', 'Segoe UI', Arial, sans-serif;
+            overflow: hidden;
+            background: #ffffff;
+            color: var(--text-main);
+        }
+
+        /* LAYOUT PRINCIPAL */
+        .slide-container {
+            width: 100vw; height: 100vh; position: relative;
+            display: flex; align-items: center; justify-content: center;
+        }
+
+        .slide {
+            display: none; width: 100%; height: 100%;
+            position: absolute; top: 0; left: 0;
+            padding: 80px 80px 60px 80px;
+            background: #ffffff;
+        }
+
+        .slide.active {
+            display: flex; flex-direction: column;
+            animation: fadeIn 0.4s cubic-bezier(0.4, 0.0, 0.2, 1);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ELEMENTOS GRÁFICOS */
+        .grid-background {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            background-image: linear-gradient(rgba(0, 40, 85, 0.03) 1px, transparent 1px),
+                              linear-gradient(90deg, rgba(0, 40, 85, 0.03) 1px, transparent 1px);
+            background-size: 40px 40px; pointer-events: none; z-index: 0;
+        }
+
+        .header-bar {
+            position: absolute; top: 0; left: 0; width: 100%; height: 8px;
+            background: linear-gradient(90deg, var(--ieee-blue) 0%, var(--ieee-light-blue) 100%);
+            z-index: 10;
+        }
+
+        .tech-deco { position: absolute; border: 1px solid rgba(0, 40, 85, 0.1); pointer-events: none; }
+        .deco-top-right { top: 40px; right: 40px; width: 100px; height: 100px; border-top: 3px solid var(--ieee-blue); border-right: 3px solid var(--ieee-blue); }
+        .deco-bottom-left { bottom: 40px; left: 40px; width: 60px; height: 60px; border-bottom: 2px solid var(--ieee-light-blue); border-left: 2px solid var(--ieee-light-blue); }
+
+        .content {
+            position: relative; z-index: 1; width: 100%; height: 100%;
+            display: flex; flex-direction: column; overflow-y: auto; 
+        }
+
+        /* TIPOGRAFÍA */
+        .section-title {
+            font-size: 2.2rem; font-weight: 300; color: var(--ieee-blue);
+            margin-bottom: 25px; padding-bottom: 10px; border-bottom: 1px solid #ccc;
+            letter-spacing: 0.5px; display: flex; align-items: center;
+        }
+        .section-title::before {
+            content: ''; display: block; width: 8px; height: 35px;
+            background: var(--ieee-light-blue); margin-right: 15px;
+        }
+
+        /* SLIDE 1 & 2 */
+        .slide-1 .content { align-items: center; justify-content: center; text-align: center; }
+        .slide-1 .title-main { font-size: 4.2rem; font-weight: 300; color: var(--ieee-blue); margin-bottom: 25px; letter-spacing: -1.5px; line-height: 1.1; }
+        .slide-1 .divider { width: 120px; height: 4px; background: var(--ieee-blue); margin: 30px auto; }
+        .slide-1 .course-info { font-size: 1.4rem; color: var(--text-light); margin-bottom: 60px; font-weight: 400; letter-spacing: 1px; text-transform: uppercase; }
+        .professor-box { padding: 15px 40px; border: 1px solid #ddd; background: #fcfcfc; display: inline-block; }
+        .professor-label { font-size: 0.75rem; color: #888; text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 5px; }
+        .professor-name { font-size: 1.1rem; color: var(--ieee-blue); font-weight: 600; }
+
+        .team-table { width: 100%; max-width: 900px; margin: 20px auto; border-collapse: collapse; border: 1px solid #e0e0e0; }
+        .team-table th { background: var(--ieee-blue); color: white; padding: 15px 25px; text-align: left; font-weight: 500; }
+        .team-table td { padding: 18px 25px; border-bottom: 1px solid #eee; font-size: 1rem; color: #333; }
+        .team-table tr:hover td { background: #f4f8fb; }
+        .id-cell { font-family: 'Courier New', monospace; font-weight: 600; color: var(--ieee-blue); }
+
+        /* SLIDE 3: SYLLABUS DETALLADO */
+        .syllabus-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 25px; height: 100%; padding-bottom: 20px; }
+        .syllabus-col { background: #ffffff; border: 1px solid #e0e0e0; border-top: 4px solid #004488; border-radius: 4px; padding: 20px; display: flex; flex-direction: column; box-shadow: 0 2px 8px rgba(0,0,0,0.03); }
+        .syllabus-col:hover { border-color: var(--ieee-light-blue); transform: translateY(-3px); }
+        .col-header { font-size: 1rem; color: var(--ieee-blue); font-weight: 700; margin-bottom: 15px; text-transform: uppercase; border-bottom: 1px solid #eee; padding-bottom: 8px; }
+        .concept-block { margin-bottom: 15px; background: #fcfcfc; padding: 10px; border-left: 2px solid #ccc; }
+        .concept-title { font-size: 0.9rem; font-weight: 600; color: #333; margin-bottom: 5px; display: flex; justify-content: space-between; }
+        .concept-ref { font-family: 'Courier New', monospace; color: #666; font-size: 0.8rem; }
+        .concept-formula { font-size: 0.85rem; margin: 8px 0; text-align: center; color: #444; }
+        .relation-box { background: #eef4fa; padding: 10px; font-size: 0.85rem; color: #003366; border-radius: 4px; line-height: 1.4; margin-top: auto; }
+        .relation-label { font-weight: 700; font-size: 0.75rem; text-transform: uppercase; display: block; margin-bottom: 4px; color: #004488; }
+
+        /* SLIDE 4 & 6-11: DEFINICIONES Y PROPIEDADES */
+        .definition-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; align-items: start; height: 90%; }
+        .def-text-block { font-size: 1.05rem; line-height: 1.7; color: #333; text-align: justify; }
+        .main-formula { background: var(--ieee-blue); color: white; padding: 25px; margin: 30px 0; text-align: center; border-radius: 2px; box-shadow: 0 10px 20px rgba(0,40,85,0.15); }
+        .divergence-details { background: #f5f5f5; border-left: 4px solid var(--ieee-light-blue); padding: 20px; margin-top: 25px; }
+        .canvas-container { width: 100%; height: 400px; background: #fcfcfc; border: 1px solid #e0e0e0; display: flex; flex-direction: column; position: relative; overflow: hidden;}
+        .canvas-label { padding: 10px; background: #f0f0f0; border-top: 1px solid #e0e0e0; text-align: center; font-size: 0.85rem; color: #666; font-style: italic; }
+        .note-box { margin-top: 20px; background: #fff8e1; padding: 15px; font-size: 0.9rem; color: #5d4037; border: 1px solid #ffe0b2; border-radius: 4px; }
+
+        /* ESTILOS PARA EJEMPLO DE CÁLCULO (SLIDES 10-11) */
+        .calc-step { margin-bottom: 20px; border-left: 4px solid var(--ieee-light-blue); padding-left: 15px; }
+        .step-label { font-weight: 700; color: var(--ieee-blue); text-transform: uppercase; font-size: 0.9rem; margin-bottom: 5px; }
+        .step-content { font-size: 1.1rem; color: #333; }
+        .result-box { background: var(--ieee-blue); color: white; padding: 15px; margin-top: 20px; font-weight: bold; text-align: center; border-radius: 4px; }
+
+        /* SLIDE 5: INTERACTIVO */
+        .interactive-layout { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: 40px; height: 90%; }
+        .controls-col { display: flex; flex-direction: column; gap: 15px; justify-content: center; }
+        .control-card { background: white; border: 1px solid #e0e0e0; padding: 15px; cursor: pointer; transition: all 0.3s ease; position: relative; border-left: 5px solid transparent; }
+        .control-card:hover { transform: translateX(5px); box-shadow: 0 4px 10px rgba(0,0,0,0.05); }
+        .control-card.active-source { border-left-color: var(--accent-red); background: #fff5f5; border-color: #ffcccc; }
+        .control-card.active-sink { border-left-color: var(--ieee-blue); background: #f0f5fa; border-color: #cce0f5; }
+        .control-card.active-zero { border-left-color: var(--accent-green); background: #f0fdf4; border-color: #cceecf; }
+        .math-title { font-size: 1.1rem; margin-bottom: 5px; color: #333; font-weight: bold; }
+        .desc-title { font-size: 0.95rem; font-weight: 700; margin-bottom: 3px; }
+        .desc-text { font-size: 0.85rem; color: #666; line-height: 1.4; }
+        .viz-col { position: relative; border: 1px solid #ccc; background: #fafafa; border-radius: 4px; overflow: hidden; height: 100%; }
+        .viz-overlay { position: absolute; top: 20px; left: 20px; background: rgba(255,255,255,0.9); padding: 10px 20px; border-left: 4px solid #333; font-weight: 600; color: #333; box-shadow: 0 2px 5px rgba(0,0,0,0.1); z-index: 10; }
+
+        /* NAVEGACIÓN */
+        .navigation { position: fixed; bottom: 30px; right: 50px; z-index: 100; display: flex; gap: 0; background: white; border: 1px solid #ccc; border-radius: 4px; overflow: hidden; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        .nav-btn { background: white; border: none; color: var(--ieee-blue); padding: 12px 20px; cursor: pointer; font-size: 0.9rem; font-weight: 600; transition: background 0.2s; border-right: 1px solid #eee; }
+        .nav-btn:last-child { border-right: none; }
+        .nav-btn:hover { background: #f0f5fa; }
+        .slide-counter { padding: 12px 20px; background: #fafafa; color: #666; font-family: monospace; font-size: 1rem; border-right: 1px solid #eee; display: flex; align-items: center; }
+        .slide-footer { position: absolute; bottom: 30px; left: 80px; color: #aaa; font-size: 0.8rem; letter-spacing: 1px; }
+    </style>
+</head>
+<body>
+    <div class="slide-container">
+        
+        <!-- Slide 1: Portada -->
+        <div class="slide slide-1 active">
+            <div class="header-bar"></div><div class="grid-background"></div><div class="tech-deco deco-top-right"></div><div class="tech-deco deco-bottom-left"></div>
+            <div class="content">
+                <h1 class="title-main"><strong>Teorema de Divergencia</strong><br>de Gauss</h1>
+                <div class="divider"></div>
+                <p class="course-info">Cálculo Vectorial Multivariable • Ingeniería</p>
+                <div class="professor-box">
+                    <div class="professor-label">Catedrático</div>
+                    <div class="professor-name">Marcelo Alvarez Hernández</div>
+                </div>
+            </div>
+            <div class="slide-footer">01 / 11</div>
+        </div>
+
+        <!-- Slide 2: Integrantes -->
+        <div class="slide slide-2">
+            <div class="header-bar"></div><div class="grid-background"></div>
+            <div class="content">
+                <h2 class="section-title">Equipo de Investigación</h2>
+                <table class="team-table">
+                    <thead><tr><th>ID Estudiante</th><th>Investigador</th></tr></thead>
+                    <tbody>
+                        <tr><td class="id-cell">243768</td><td>Ramirez Reyes Rodolfo</td></tr>
+                        <tr><td class="id-cell">243732</td><td>Hidalgo Garcia Luvia Magali</td></tr>
+                        <tr><td class="id-cell">243777</td><td>Montesinos Grajales Alix Anahi</td></tr>
+                        <tr><td class="id-cell">243728</td><td>Nafate Hernandez Luis Alberto</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="slide-footer">02 / 11</div>
+        </div>
+
+        <!-- Slide 3: Relación Curricular (VERSIÓN DETALLADA) -->
+        <div class="slide slide-3">
+            <div class="header-bar"></div><div class="grid-background"></div>
+            <div class="content">
+                <h2 class="section-title">Fundamentación Teórica y Relación Curricular</h2>
+                <div class="syllabus-grid">
+                    <div class="syllabus-col">
+                        <div class="col-header">1. Álgebra Vectorial</div>
+                        <div class="concept-block">
+                            <div class="concept-title">Producto Punto <span class="concept-ref">(1.3.1)</span></div>
+                            <div class="concept-formula">$\vec{F} \cdot \vec{n} = |\vec{F}| \cos \theta$</div>
+                            <div style="font-size: 0.85rem; color: #555;">Proyección de un vector sobre otro.</div>
+                        </div>
+                        <div class="concept-block">
+                            <div class="concept-title">Vector Unitario <span class="concept-ref">(1.3.2)</span></div>
+                            <div class="concept-formula">$\vec{n} = \frac{\nabla \phi}{|\nabla \phi|}$</div>
+                        </div>
+                        <div class="relation-box">
+                            <span class="relation-label">Por qué es necesario:</span>
+                            En el teorema $\iint (\vec{F} \cdot \vec{n}) dS$, el <strong>producto punto</strong> es indispensable para calcular únicamente la componente del campo que "atraviesa" perpendicularmente la superficie (Flujo).
+                        </div>
+                    </div>
+                    <div class="syllabus-col">
+                        <div class="col-header">2. Operadores Diferenciales</div>
+                        <div class="concept-block">
+                            <div class="concept-title">La Divergencia <span class="concept-ref">(2.2)</span></div>
+                            <div style="font-size: 0.85rem; margin-bottom: 5px;">Medida escalar de la tasa de expansión de un campo.</div>
+                            <div class="concept-formula">$\nabla \cdot \vec{F} = \frac{\partial M}{\partial x} + \frac{\partial N}{\partial y} + \frac{\partial P}{\partial z}$</div>
+                        </div>
+                        <div class="relation-box">
+                            <span class="relation-label">Por qué es necesario:</span>
+                            La divergencia es el <strong>integrando</strong> de la parte volumétrica del Teorema ($\iiint \nabla \cdot \vec{F} dV$). Convierte el problema vectorial en una suma escalar de fuentes y sumideros internos.
+                        </div>
+                    </div>
+                    <div class="syllabus-col">
+                        <div class="col-header">3. Cálculo Integral</div>
+                        <div class="concept-block">
+                            <div class="concept-title">Integración Triple <span class="concept-ref">(3.2.2)</span></div>
+                            <div class="concept-formula">$\iiint_V f(x,y,z) \, dV$</div>
+                            <div style="font-size: 0.85rem; color: #555;">Acumulación total sobre un volumen sólido.</div>
+                        </div>
+                        <div class="concept-block">
+                            <div class="concept-title">Sistemas Coordenados <span class="concept-ref">(1.2)</span></div>
+                            <div style="font-size: 0.85rem; color: #555;">Cartesiano, Cilíndrico, Esférico.</div>
+                        </div>
+                        <div class="relation-box">
+                            <span class="relation-label">Por qué es necesario:</span>
+                            El Teorema iguala una integral de superficie (difícil) con una <strong>integral triple</strong> (volumen). Usamos cambios de coordenadas para resolver la integral sobre la región sólida $V$.
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="slide-footer">03 / 11</div>
+        </div>
+
+        <!-- Slide 4: Definición Formal -->
+        <div class="slide slide-4">
+            <div class="header-bar"></div><div class="grid-background"></div>
+            <div class="content">
+                <h2 class="section-title">Definición Formal del Teorema</h2>
+                <div class="definition-grid">
+                    <div class="left-content">
+                        <div class="def-text-block">Sea $V$ una región sólida simple en $\mathbb{R}^3$ cuya frontera es una superficie cerrada $S$ orientada positivamente (vector normal $\vec{n}$ hacia el exterior). Si $\vec{F}$ es un campo vectorial con derivadas parciales continuas:</div>
+                        <div class="main-formula">$$ \iint_S \vec{F} \cdot \vec{n} \, dS = \iiint_V (\nabla \cdot \vec{F}) \, dV $$</div>
+                        <div class="divergence-details"><strong>Operador Divergencia:</strong> $$ \nabla \cdot \vec{F} = \frac{\partial P}{\partial x} + \frac{\partial Q}{\partial y} + \frac{\partial R}{\partial z} $$</div>
+                    </div>
+                    <div class="right-content">
+                        <div class="canvas-container"><div id="canvas-3d" style="width: 100%; height: 100%;"></div><div class="canvas-label">Fig 1. Superficie Gaussiana con vectores normales unitarios.</div></div>
+                    </div>
+                </div>
+            </div>
+            <div class="slide-footer">04 / 11</div>
+        </div>
+
+        <!-- Slide 5: Simulador Interactivo -->
+        <div class="slide slide-5">
+            <div class="header-bar"></div><div class="grid-background"></div>
+            <div class="content">
+                <h2 class="section-title">Interpretación Física: Simulador de Divergencia</h2>
+                <div class="interactive-layout">
+                    <div class="controls-col">
+                        <div class="control-card active-source" onclick="setFlowState('source', this)">
+                            <div class="math-title">$$ \nabla \cdot \vec{F} > 0 $$</div>
+                            <div class="desc-title" style="color:var(--accent-red);">FUENTE (Source)</div>
+                            <div class="desc-text">El fluido se <strong>genera</strong> o expande desde un punto. El flujo neto hacia afuera es positivo. Representa puntos donde nace el campo vectorial.</div>
+                        </div>
+                        <div class="control-card" onclick="setFlowState('sink', this)">
+                            <div class="math-title">$$ \nabla \cdot \vec{F} < 0 $$</div>
+                            <div class="desc-title" style="color:var(--ieee-blue);">SUMIDERO (Sink)</div>
+                            <div class="desc-text">El fluido se <strong>destruye</strong> o comprime hacia un punto. El flujo neto es hacia adentro. Representa puntos donde muere el campo.</div>
+                        </div>
+                        <div class="control-card" onclick="setFlowState('zero', this)">
+                            <div class="math-title">$$ \nabla \cdot \vec{F} = 0 $$</div>
+                            <div class="desc-title" style="color:var(--accent-green);">INCOMPRESIBLE</div>
+                            <div class="desc-text">Entrada = Salida. No hay fuentes ni sumideros. El campo es solenoidal (ej. campos magnéticos).</div>
+                        </div>
+                    </div>
+                    <div class="viz-col"><div class="viz-overlay" id="viz-label" style="border-left-color: var(--accent-red);">MODO: FUENTE</div><div id="canvas-physics" style="width: 100%; height: 100%;"></div></div>
+                </div>
+            </div>
+            <div class="slide-footer">05 / 11</div>
+        </div>
+
+        <!-- Slide 6: Aditividad -->
+        <div class="slide slide-6">
+            <div class="header-bar"></div><div class="grid-background"></div>
+            <div class="content">
+                <h2 class="section-title">Propiedades: Aditividad</h2>
+                <div class="definition-grid">
+                    <div class="left-content">
+                        <div class="def-text-block">La integral de volumen es <strong>aditiva</strong>. Si $V$ se divide en $V_1$ y $V_2$ mediante una superficie $S_3$:</div>
+                        <div class="main-formula">$$ \iiint_V (\nabla \cdot \vec{F}) \, dV = \iiint_{V_1} (\dots) + \iiint_{V_2} (\dots) $$</div>
+                        <div class="relation-box"><strong>Implicación Geométrica:</strong> El flujo a través de la frontera común interna $S_3$ se cancela mutuamente (la normal sale de $V_1$ y entra en $V_2$). Solo queda el flujo exterior.</div>
+                    </div>
+                    <div class="right-content">
+                        <div class="canvas-container"><div id="canvas-additivity" style="width:100%; height:100%;"></div><div class="canvas-label">Fig 3. Descomposición de $V$</div></div>
+                    </div>
+                </div>
+            </div>
+            <div class="slide-footer">06 / 11</div>
+        </div>
+
+        <!-- Slide 7: Linealidad -->
+        <div class="slide slide-7">
+            <div class="header-bar"></div><div class="grid-background"></div>
+            <div class="content">
+                <h2 class="section-title">Propiedades: Linealidad</h2>
+                <div class="definition-grid">
+                    <div class="left-content">
+                        <div class="def-text-block">El operador $\nabla$ es lineal. La divergencia de una suma es la suma de las divergencias:</div>
+                        <div class="main-formula">$$ \nabla \cdot (\alpha \vec{F} + \beta \vec{G}) = \alpha (\nabla \cdot \vec{F}) + \beta (\nabla \cdot \vec{G}) $$</div>
+                        <div class="relation-box"><strong>Interpretación:</strong> Principio de Superposición. Si hay múltiples fuentes independientes, el efecto total es la suma algebraica de los flujos individuales.</div>
+                    </div>
+                    <div class="right-content">
+                        <div class="canvas-container"><div id="canvas-linearity" style="width:100%; height:100%;"></div><div class="canvas-label">Fig 4. Superposición de campos vectoriales.</div></div>
+                    </div>
+                </div>
+            </div>
+            <div class="slide-footer">07 / 11</div>
+        </div>
+
+        <!-- Slide 8: Regla del Producto (GRÁFICA ARREGLADA) -->
+        <div class="slide slide-8">
+            <div class="header-bar"></div><div class="grid-background"></div>
+            <div class="content">
+                <h2 class="section-title">Propiedades: Producto por Escalar</h2>
+                <div class="definition-grid">
+                    <div class="left-content">
+                        <div class="def-text-block">Para un campo escalar $\phi$ y vectorial $\vec{A}$, es análogo a la derivada del producto:</div>
+                        <div class="main-formula">$$ \nabla \cdot (\phi \vec{A}) = (\nabla \phi) \cdot \vec{A} + \phi (\nabla \cdot \vec{A}) $$</div>
+                        <div class="note-box"><strong>Nota:</strong> Involucra el gradiente $\nabla \phi$ (producto punto con $\vec{A}$) más la divergencia $\nabla \cdot \vec{A}$ (escalada por $\phi$).</div>
+                    </div>
+                    <div class="right-content">
+                        <div class="canvas-container"><div id="canvas-scalar" style="width:100%; height:100%;"></div><div class="canvas-label">Fig 5. Campo vectorial (flechas) modulado por un escalar pulsante (esfera).</div></div>
+                    </div>
+                </div>
+            </div>
+            <div class="slide-footer">08 / 11</div>
+        </div>
+
+        <!-- Slide 9: Producto Vectorial -->
+        <div class="slide slide-9">
+            <div class="header-bar"></div><div class="grid-background"></div>
+            <div class="content">
+                <h2 class="section-title">Propiedades: Producto Vectorial</h2>
+                <div class="definition-grid">
+                    <div class="left-content">
+                        <div class="def-text-block">La divergencia del producto cruz requiere el rotacional:</div>
+                        <div class="main-formula">$$ \nabla \cdot (\vec{A} \times \vec{B}) = (\nabla \times \vec{A}) \cdot \vec{B} - (\nabla \times \vec{B}) \cdot \vec{A} $$</div>
+                        <div class="relation-box" style="background:#fff5f5; border-color:#ffcccc; color:#b71c1c;"><strong>¡Ojo al signo menos!</strong> Se debe a la propiedad antisimétrica del producto cruz ($\vec{A} \times \vec{B} = -\vec{B} \times \vec{A}$).</div>
+                    </div>
+                    <div class="right-content">
+                        <div class="canvas-container"><div id="canvas-cross" style="width:100%; height:100%;"></div><div class="canvas-label">Fig 6. Vectores ortogonales</div></div>
+                    </div>
+                </div>
+            </div>
+            <div class="slide-footer">09 / 11</div>
+        </div>
+
+        <!-- Slide 10: Ejemplo de Cálculo 2D -->
+        <div class="slide slide-10">
+            <div class="header-bar"></div><div class="grid-background"></div>
+            <div class="content">
+                <h2 class="section-title">Cálculo e Interpretación: Ejemplo Práctico</h2>
+                <div class="definition-grid">
+                    <div class="left-content">
+                        <div class="def-text-block" style="margin-bottom: 20px;">
+                            <strong>PROBLEMA:</strong> Dado el campo $\vec{v}(x,y) = (x^2 - y^2)\mathbf{i} + 2xy\mathbf{j}$, calcula la divergencia y determina si el punto $(1,2)$ es fuente o sumidero.
+                        </div>
+                        <div class="calc-step">
+                            <div class="step-label">Paso 1: Calcular Divergencia</div>
+                            <div class="step-content">$$ \nabla \cdot \vec{v} = 2x + 2x = 4x $$</div>
+                        </div>
+                        <div class="calc-step">
+                            <div class="step-label">Paso 2: Evaluar en (1,2)</div>
+                            <div class="step-content">$$ \nabla \cdot \vec{v}(1,2) = 4(1) = 4 $$</div>
+                        </div>
+                        <div class="result-box">RESULTADO: 4 > 0 (FUENTE)</div>
+                    </div>
+                    <div class="right-content">
+                        <div class="canvas-container"><div id="canvas-example" style="width:100%; height:100%;"></div><div class="canvas-label">Fig 7. Campo vectorial 2D. El punto rojo (1,2) es una Fuente.</div></div>
+                    </div>
+                </div>
+            </div>
+            <div class="slide-footer">10 / 11</div>
+        </div>
+
+        <!-- Slide 11: Ejercicio 1 (SCROLL ADDED) -->
+        <div class="slide slide-11">
+            <div class="header-bar"></div><div class="grid-background"></div>
+            <div class="content">
+                <h2 class="section-title">Ejercicio 11.1: Aplicación del Teorema</h2>
+                <div class="definition-grid">
+                    <div class="left-content" style="overflow-y: auto; max-height: 550px; padding-right: 15px;">
+                        <div class="def-text-block">
+                            <strong>Enunciado:</strong> Calcular $\iint_S (x^2, y^2, z^2) \cdot dS$ donde $S$ es la porción del cono $x^2+y^2=z^2$ para $z \in [0,1]$ con vectores normales exteriores.
+                        </div>
+                        
+                        <div class="calc-step">
+                            <div class="step-label">Estrategia: Teorema de Gauss</div>
+                            <div class="step-content" style="font-size: 0.95rem;">
+                                La superficie $S$ es abierta. Para aplicar Gauss, cerramos el volumen $V$ añadiendo la tapa superior (disco $D$ en $z=1$).
+                                $$ \iint_{S \cup D} \vec{F} \cdot d\vec{S} = \iiint_V (\nabla \cdot \vec{F}) dV $$
+                                $$ \iint_S = \iiint_V (\nabla \cdot \vec{F}) dV - \iint_D \vec{F} \cdot d\vec{S} $$
+                            </div>
+                        </div>
+
+                        <div class="calc-step">
+                            <div class="step-label">1. Divergencia</div>
+                            <div class="step-content" style="font-size: 0.95rem;">
+                                $\nabla \cdot (x^2, y^2, z^2) = 2x + 2y + 2z$.
+                            </div>
+                        </div>
+                    </div>
+                    <div class="right-content">
+                        <div class="canvas-container">
+                            <div id="canvas-ex11" style="width:100%; height:100%;"></div>
+                            <div class="canvas-label">Fig 8. Superficie del Cono (Azul) y Tapa de Cierre (Roja).</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="slide-footer">11 / 11</div>
+        </div>
+
+    </div>
+
+    <div class="navigation">
+        <button class="nav-btn" onclick="changeSlide(-1)">ANTERIOR</button>
+        <span class="slide-counter"><span id="curr-slide-num">1</span> / 11</span>
+        <button class="nav-btn" onclick="changeSlide(1)">SIGUIENTE</button>
+    </div>
+
+    <script>
+        let currentSlide = 1;
+        const totalSlides = 11;
+        
+        let renderer, scene, camera, sphere, arrows; // S4
+        let pRenderer, pScene, pCamera, particles; // S5
+        let aRenderer, aScene, aCamera, block1, block2; // S6
+        let lRenderer, lScene, lCamera; // S7
+        let sRenderer, sScene, sCamera; // S8
+        let cRenderer, cScene, cCamera; // S9
+        let exRenderer, exScene, exCamera; // S10
+        let ex11Renderer, ex11Scene, ex11Camera; // S11
+        let flowState = 'source'; 
+        const particleCount = 1000;
+
+        function changeSlide(d) {
+            const next = currentSlide + d;
+            if (next >= 1 && next <= totalSlides) showSlide(next);
+        }
+
+        function showSlide(n) {
+            document.querySelectorAll('.slide').forEach(s => s.classList.remove('active'));
+            document.querySelectorAll('.slide')[n-1].classList.add('active');
+            currentSlide = n;
+            document.getElementById('curr-slide-num').innerText = currentSlide;
+
+            if (n===4 && !renderer) setTimeout(initGaussViz, 100);
+            if (n===5 && !pRenderer) setTimeout(initPhysicsViz, 100);
+            if (n===6 && !aRenderer) setTimeout(initAdditivityViz, 100);
+            if (n===7 && !lRenderer) setTimeout(initLinearityViz, 100);
+            if (n===8 && !sRenderer) setTimeout(initScalarViz, 100);
+            if (n===9 && !cRenderer) setTimeout(initCrossViz, 100);
+            if (n===10 && !exRenderer) setTimeout(initExampleViz, 100);
+            if (n===11 && !ex11Renderer) setTimeout(initExercise11Viz, 100);
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight') changeSlide(1);
+            if (e.key === 'ArrowLeft') changeSlide(-1);
+        });
+
+        document.addEventListener('DOMContentLoaded', () => {
+            renderMathInElement(document.body, {delimiters: [{left: "$$", right: "$$", display: true}, {left: "$", right: "$", display: false}]});
+            showSlide(1);
+        });
+
+        // --- 3D FUNCTIONS ---
+        
+        function initGaussViz() {
+            const c = document.getElementById('canvas-3d'); if(!c) return;
+            const s = new THREE.Scene(); s.background=new THREE.Color(0xfcfcfc);
+            const cam = new THREE.PerspectiveCamera(45, c.clientWidth/c.clientHeight, 0.1, 100); 
+            cam.position.set(4, 3, 6); cam.lookAt(0,0,0);
+            const r = new THREE.WebGLRenderer({antialias:true}); r.setSize(c.clientWidth, c.clientHeight); c.innerHTML=''; c.appendChild(r.domElement);
+            s.add(new THREE.AmbientLight(0xffffff,0.6)); 
+            const dl = new THREE.DirectionalLight(0xffffff,0.8); dl.position.set(5,5,5); s.add(dl);
+            const dl2 = new THREE.DirectionalLight(0xffffff,0.5); dl2.position.set(-5,-5,-5); s.add(dl2);
+            const sph = new THREE.Mesh(new THREE.SphereGeometry(1.5,32,32), new THREE.MeshPhongMaterial({color:0x002855, transparent:true, opacity:0.15, side:THREE.DoubleSide})); s.add(sph);
+            sph.add(new THREE.LineSegments(new THREE.WireframeGeometry(new THREE.SphereGeometry(1.5,16,16)), new THREE.LineBasicMaterial({color:0x00629B, opacity:0.2, transparent:true})));
+            const arrs = new THREE.Group();
+            [[1.5,0,0],[-1.5,0,0],[0,1.5,0],[0,-1.5,0],[0,0,1.5],[0,0,-1.5]].forEach(p=>{
+                const v = new THREE.Vector3(...p); 
+                arrs.add(new THREE.ArrowHelper(v.clone().normalize(), v, 0.8, 0xD32F2F, 0.3, 0.2));
+            });
+            s.add(arrs);
+            renderer = r; scene = s; camera = cam; sphere = sph; arrows = arrs;
+            (function a(){ requestAnimationFrame(a); sphere.rotation.y+=0.002; arrows.rotation.y+=0.002; renderer.render(scene, camera); })();
+        }
+
+        function initPhysicsViz() {
+            const c = document.getElementById('canvas-physics'); if(!c) return;
+            pScene = new THREE.Scene(); pScene.background = new THREE.Color(0xfafafa); pScene.add(new THREE.GridHelper(10,10,0xddd,0xeee));
+            pCamera = new THREE.PerspectiveCamera(50, c.clientWidth/c.clientHeight, 0.1, 100); pCamera.position.set(0,5,10); pCamera.lookAt(0,0,0);
+            pRenderer = new THREE.WebGLRenderer({antialias:true}); pRenderer.setSize(c.clientWidth, c.clientHeight); c.innerHTML=''; c.appendChild(pRenderer.domElement);
+            const geo = new THREE.BufferGeometry(); const pos = new Float32Array(particleCount*3); const col = new Float32Array(particleCount*3);
+            for(let i=0; i<particleCount; i++) { resetParticle(i, pos, true); col[i*3]=0; col[i*3+1]=0.38; col[i*3+2]=0.61; }
+            geo.setAttribute('position', new THREE.BufferAttribute(pos, 3)); geo.setAttribute('color', new THREE.BufferAttribute(col, 3));
+            particles = new THREE.Points(geo, new THREE.PointsMaterial({size:0.15, vertexColors:true, transparent:true, opacity:0.8}));
+            pScene.add(particles);
+            (function a(){ 
+                requestAnimationFrame(a); const ps = particles.geometry.attributes.position.array;
+                for(let i=0; i<particleCount; i++) {
+                    let x=ps[i*3], y=ps[i*3+1], z=ps[i*3+2], d=Math.sqrt(x*x+y*y+z*z)+0.001;
+                    if(flowState==='source') { x+=(x/d)*0.05; y+=(y/d)*0.05; z+=(z/d)*0.05; if(d>5) resetParticle(i,ps); }
+                    else if(flowState==='sink') { x-=(x/d)*0.05; y-=(y/d)*0.05; z-=(z/d)*0.05; if(d<0.2) resetParticle(i,ps); }
+                    else { x+=0.05; if(x>5) resetParticle(i,ps); }
+                    ps[i*3]=x; ps[i*3+1]=y; ps[i*3+2]=z;
+                }
+                particles.geometry.attributes.position.needsUpdate=true; pRenderer.render(pScene, pCamera); 
+            })();
+        }
+        function resetParticle(i, p, r) {
+            if(flowState==='source'){ p[i*3]=(Math.random()-0.5)*0.5; p[i*3+1]=(Math.random()-0.5)*0.5; p[i*3+2]=(Math.random()-0.5)*0.5; if(r){p[i*3]*=10; p[i*3+1]*=10; p[i*3+2]*=10;} }
+            else if(flowState==='sink'){ const R=5, t=Math.random()*6.28, ph=Math.acos(2*Math.random()-1); p[i*3]=R*Math.sin(ph)*Math.cos(t); p[i*3+1]=R*Math.sin(ph)*Math.sin(t); p[i*3+2]=R*Math.cos(ph); }
+            else { p[i*3]=-5; p[i*3+1]=(Math.random()-0.5)*6; p[i*3+2]=(Math.random()-0.5)*6; if(r)p[i*3]=(Math.random()-0.5)*10; }
+        }
+        window.setFlowState = function(s, el) { 
+            flowState=s; document.querySelectorAll('.control-card').forEach(e=>{e.classList.remove('active-source','active-sink','active-zero'); e.style.backgroundColor='white'});
+            const l=document.getElementById('viz-label');
+            if(s==='source'){el.classList.add('active-source'); l.innerText="MODO: FUENTE"; l.style.borderLeftColor="#D32F2F";}
+            else if(s==='sink'){el.classList.add('active-sink'); l.innerText="MODO: SUMIDERO"; l.style.borderLeftColor="#002855";}
+            else{el.classList.add('active-zero'); l.innerText="MODO: INCOMPRESIBLE"; l.style.borderLeftColor="#2E7D32";}
+        };
+
+        function initAdditivityViz() {
+            const c = document.getElementById('canvas-additivity'); if(!c) return;
+            aScene = new THREE.Scene(); aScene.background=new THREE.Color(0xfcfcfc);
+            aCamera = new THREE.PerspectiveCamera(45, c.clientWidth/c.clientHeight, 0.1, 100); aCamera.position.set(5,4,8); aCamera.lookAt(0,0,0);
+            aRenderer = new THREE.WebGLRenderer({antialias:true}); aRenderer.setSize(c.clientWidth, c.clientHeight); c.innerHTML=''; c.appendChild(aRenderer.domElement);
+            aScene.add(new THREE.DirectionalLight(0xffffff,1)); aScene.add(new THREE.AmbientLight(0xffffff,0.5));
+            block1 = new THREE.Mesh(new THREE.BoxGeometry(1.5,2,2), new THREE.MeshPhongMaterial({color:0x00629B, transparent:true, opacity:0.8}));
+            block2 = new THREE.Mesh(new THREE.BoxGeometry(1.5,2,2), new THREE.MeshPhongMaterial({color:0xD32F2F, transparent:true, opacity:0.8}));
+            block1.add(new THREE.LineSegments(new THREE.WireframeGeometry(block1.geometry), new THREE.LineBasicMaterial({color:0x000000, opacity:0.2, transparent:true})));
+            block2.add(new THREE.LineSegments(new THREE.WireframeGeometry(block2.geometry), new THREE.LineBasicMaterial({color:0x000000, opacity:0.2, transparent:true})));
+            aScene.add(block1); aScene.add(block2);
+            let t=0; (function a(){ requestAnimationFrame(a); t+=0.02; const o=(Math.sin(t)+1)*0.4; block1.position.x=-0.76-o; block2.position.x=0.76+o; aRenderer.render(aScene, aCamera); })();
+        }
+
+        function initLinearityViz() {
+            const c = document.getElementById('canvas-linearity'); if(!c) return;
+            lScene = new THREE.Scene(); lScene.background=new THREE.Color(0xfcfcfc);
+            lCamera = new THREE.PerspectiveCamera(45, c.clientWidth/c.clientHeight, 0.1, 100); lCamera.position.set(5,5,5); lCamera.lookAt(0,0,0);
+            lRenderer = new THREE.WebGLRenderer({antialias:true}); lRenderer.setSize(c.clientWidth, c.clientHeight); c.innerHTML=''; c.appendChild(lRenderer.domElement);
+            lScene.add(new THREE.GridHelper(8,8,0xccc,0xeee));
+            const gF = new THREE.Group(), gG = new THREE.Group();
+            for(let i=0; i<20; i++) {
+                gF.add(new THREE.ArrowHelper(new THREE.Vector3(Math.random()-0.5,Math.random()-0.5,Math.random()-0.5).normalize(), new THREE.Vector3(0,0,0), 2, 0xD32F2F, 0.4, 0.2));
+                gG.add(new THREE.ArrowHelper(new THREE.Vector3(0,1,0), new THREE.Vector3((Math.random()-0.5)*4,0,(Math.random()-0.5)*4), 1.5, 0x00629B, 0.4, 0.2));
+            }
+            lScene.add(gF); lScene.add(gG);
+            (function a(){ requestAnimationFrame(a); lScene.rotation.y+=0.003; lRenderer.render(lScene, lCamera); })();
+        }
+
+        // SLIDE 8: ESCALAR (ARREGLADA)
+        function initScalarViz() {
+            const c = document.getElementById('canvas-scalar'); if(!c) return;
+            sScene = new THREE.Scene(); sScene.background=new THREE.Color(0xfcfcfc);
+            // Cámara ajustada para ver bien el centro
+            sCamera = new THREE.PerspectiveCamera(45, c.clientWidth/c.clientHeight, 0.1, 100); 
+            sCamera.position.set(5, 5, 5); 
+            sCamera.lookAt(0,0,0);
+            
+            sRenderer = new THREE.WebGLRenderer({antialias:true}); 
+            sRenderer.setSize(c.clientWidth, c.clientHeight); 
+            c.innerHTML=''; 
+            c.appendChild(sRenderer.domElement);
+            
+            // Iluminación
+            sScene.add(new THREE.AmbientLight(0xffffff,0.6)); 
+            const dl = new THREE.DirectionalLight(0xffffff,0.8); dl.position.set(5,5,5); sScene.add(dl);
+
+            // Esfera central (Campo Escalar)
+            const sphere = new THREE.Mesh(new THREE.SphereGeometry(1, 32, 32), new THREE.MeshPhongMaterial({color: 0xE65100, transparent:true, opacity:0.6}));
+            sScene.add(sphere);
+
+            // Vectores radiales (Campo Vectorial)
+            const arrows = new THREE.Group();
+            // Crear más vectores para que se vea más denso
+            const vectorCount = 12;
+            for(let i=0; i<vectorCount; i++) {
+                const vec = new THREE.Vector3(Math.random()-0.5, Math.random()-0.5, Math.random()-0.5).normalize();
+                const arrow = new THREE.ArrowHelper(vec, new THREE.Vector3(0,0,0), 1, 0x00629B, 0.4, 0.2);
+                arrows.add(arrow);
+            }
+            sScene.add(arrows);
+
+            let t=0; 
+            (function a(){ 
+                requestAnimationFrame(a); 
+                t+=0.03; 
+                // El escalar (esfera) pulsa
+                const scalarValue = 1 + Math.sin(t)*0.4; 
+                sphere.scale.set(scalarValue, scalarValue, scalarValue);
+                
+                // Los vectores se escalan proporcionalmente al "valor escalar"
+                // Nota: ArrowHelper setLength toma (length, headLength, headWidth)
+                arrows.children.forEach(arrow => {
+                    const len = 1.5 * scalarValue; // Base length * scalar
+                    arrow.setLength(len, len*0.2, len*0.1); 
+                });
+
+                sScene.rotation.y += 0.002; 
+                sRenderer.render(sScene, sCamera); 
+            })();
+        }
+
+        function initCrossViz() {
+            const c = document.getElementById('canvas-cross'); if(!c) return;
+            cScene = new THREE.Scene(); cScene.background=new THREE.Color(0xfcfcfc);
+            cCamera = new THREE.PerspectiveCamera(45, c.clientWidth/c.clientHeight, 0.1, 100); cCamera.position.set(5,5,5); cCamera.lookAt(0,0,0);
+            cRenderer = new THREE.WebGLRenderer({antialias:true}); cRenderer.setSize(c.clientWidth, c.clientHeight); c.innerHTML=''; c.appendChild(cRenderer.domElement);
+            cScene.add(new THREE.GridHelper(10,10,0xddd,0xeee));
+            cScene.add(new THREE.ArrowHelper(new THREE.Vector3(1,0,0), new THREE.Vector3(0,0,0), 3, 0xD32F2F, 0.5, 0.3));
+            cScene.add(new THREE.ArrowHelper(new THREE.Vector3(0,0,1), new THREE.Vector3(0,0,0), 3, 0x00629B, 0.5, 0.3));
+            cScene.add(new THREE.ArrowHelper(new THREE.Vector3(0,1,0), new THREE.Vector3(0,0,0), 3, 0x2E7D32, 0.5, 0.3));
+            (function a(){ requestAnimationFrame(a); cScene.rotation.y+=0.005; cRenderer.render(cScene, cCamera); })();
+        }
+
+        // SLIDE 10: EJEMPLO 2D (Visualización del campo F = <x^2-y^2, 2xy>)
+        function initExampleViz() {
+            const c = document.getElementById('canvas-example'); if(!c) return;
+            exScene = new THREE.Scene(); exScene.background=new THREE.Color(0xfcfcfc);
+            // Vista superior 2D
+            exCamera = new THREE.OrthographicCamera(-5, 5, 5, -5, 1, 1000);
+            exCamera.position.set(0, 0, 10); exCamera.lookAt(0,0,0);
+            
+            exRenderer = new THREE.WebGLRenderer({antialias:true}); 
+            exRenderer.setSize(c.clientWidth, c.clientHeight); 
+            c.innerHTML=''; 
+            c.appendChild(exRenderer.domElement);
+
+            // Rejilla
+            const grid = new THREE.GridHelper(10, 10, 0xccc, 0xeee);
+            grid.rotation.x = Math.PI/2; 
+            exScene.add(grid);
+
+            // Marcador del punto (1,2) - Fuente
+            const marker = new THREE.Mesh(new THREE.CircleGeometry(0.3, 32), new THREE.MeshBasicMaterial({color: 0xD32F2F}));
+            marker.position.set(1, 2, 0);
+            exScene.add(marker);
+            
+            // Anillo pulsante
+            const ring = new THREE.Mesh(new THREE.RingGeometry(0.3, 0.4, 32), new THREE.MeshBasicMaterial({color: 0xD32F2F, transparent:true, opacity:0.5}));
+            ring.position.set(1, 2, 0);
+            exScene.add(ring);
+
+            // Generar flechas del campo vectorial
+            // F(x,y) = (x^2 - y^2) i + (2xy) j
+            for(let x = -4; x <= 4; x+=1) {
+                for(let y = -4; y <= 4; y+=1) {
+                    const u = x*x - y*y;
+                    const v = 2*x*y;
+                    const dir = new THREE.Vector3(u, v, 0).normalize();
+                    // Longitud escalada para visualización (max length clamp)
+                    const len = Math.min(Math.sqrt(u*u + v*v) * 0.1, 0.8); 
+                    
+                    if(len > 0.1) {
+                        const arrow = new THREE.ArrowHelper(dir, new THREE.Vector3(x, y, 0), len, 0x00629B, len*0.3, len*0.2);
+                        exScene.add(arrow);
+                    }
+                }
+            }
+
+            let time = 0;
+            (function a(){ 
+                requestAnimationFrame(a); 
+                time += 0.05;
+                const scale = 1 + Math.sin(time)*0.3;
+                ring.scale.set(scale, scale, 1);
+                ring.material.opacity = 0.5 - Math.sin(time)*0.2;
+                exRenderer.render(exScene, exCamera); 
+            })();
+        }
+
+        // SLIDE 11: EJERCICIO 1 (CONO)
+        function initExercise11Viz() {
+            const c = document.getElementById('canvas-ex11'); if(!c) return;
+            ex11Scene = new THREE.Scene(); ex11Scene.background=new THREE.Color(0xfcfcfc);
+            ex11Camera = new THREE.PerspectiveCamera(45, c.clientWidth/c.clientHeight, 0.1, 100); 
+            ex11Camera.position.set(3, 3, 3); ex11Camera.lookAt(0, 0.5, 0);
+            ex11Renderer = new THREE.WebGLRenderer({antialias:true}); ex11Renderer.setSize(c.clientWidth, c.clientHeight); c.innerHTML=''; c.appendChild(ex11Renderer.domElement);
+            
+            ex11Scene.add(new THREE.AmbientLight(0xffffff,0.6));
+            ex11Scene.add(new THREE.DirectionalLight(0xffffff,0.8));
+
+            // Cono: Radio 1, Altura 1
+            const coneGeo = new THREE.ConeGeometry(1, 1, 32, 1, true); 
+            coneGeo.translate(0, 0.5, 0); 
+            coneGeo.rotateX(Math.PI); 
+            coneGeo.translate(0, 1, 0); 
+            
+            const coneMat = new THREE.MeshPhongMaterial({color: 0x00629B, transparent: true, opacity: 0.6, side: THREE.DoubleSide});
+            const cone = new THREE.Mesh(coneGeo, coneMat);
+            ex11Scene.add(cone);
+
+            // Tapa (Disco) en Y=1
+            const lidGeo = new THREE.CircleGeometry(1, 32);
+            lidGeo.rotateX(-Math.PI/2); // Acostar
+            lidGeo.translate(0, 1, 0); // Subir a Y=1
+            const lidMat = new THREE.MeshPhongMaterial({color: 0xD32F2F, transparent: true, opacity: 0.7, side: THREE.DoubleSide});
+            const lid = new THREE.Mesh(lidGeo, lidMat);
+            ex11Scene.add(lid);
+
+            cone.add(new THREE.LineSegments(new THREE.WireframeGeometry(coneGeo), new THREE.LineBasicMaterial({color:0xffffff, opacity:0.3, transparent:true})));
+
+            // Vectores Normales
+            const norms = new THREE.Group();
+            for(let i=0; i<8; i++) {
+                const ang = (i/8)*Math.PI*2;
+                const x = Math.cos(ang)*0.5;
+                const z = Math.sin(ang)*0.5; 
+                const y = 0.5; 
+                const pos = new THREE.Vector3(x, y, z);
+                const arrow = new THREE.ArrowHelper(new THREE.Vector3(x, 0, z).normalize(), pos, 0.4, 0x111111);
+                norms.add(arrow);
+            }
+            norms.add(new THREE.ArrowHelper(new THREE.Vector3(0,1,0), new THREE.Vector3(0,1,0), 0.5, 0xD32F2F));
+            ex11Scene.add(norms);
+
+            (function a(){ requestAnimationFrame(a); ex11Scene.rotation.y+=0.005; ex11Renderer.render(ex11Scene, ex11Camera); })();
+        }
+
+    </script>
+</body>
+</html>
