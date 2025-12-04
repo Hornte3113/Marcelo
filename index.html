@@ -152,6 +152,9 @@
         .viz-col { position: relative; border: 1px solid #ccc; background: #fafafa; border-radius: 4px; overflow: hidden; height: 100%; }
         .viz-overlay { position: absolute; top: 20px; left: 20px; background: rgba(255,255,255,0.9); padding: 10px 20px; border-left: 4px solid #333; font-weight: 600; color: #333; box-shadow: 0 2px 5px rgba(0,0,0,0.1); z-index: 10; }
 
+        .reset-btn { margin-top: 8px; padding: 8px 12px; background: #ffffff; border: 1px solid #ccc; color: var(--ieee-blue); cursor: pointer; font-weight: 700; border-radius: 4px; transition: background 0.15s; }
+        .reset-btn:hover { background: #f0f5fa; }
+
         /* NAVEGACIÓN */
         .navigation { position: fixed; bottom: 30px; right: 50px; z-index: 100; display: flex; gap: 0; background: white; border: 1px solid #ccc; border-radius: 4px; overflow: hidden; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
         .nav-btn { background: white; border: none; color: var(--ieee-blue); padding: 12px 20px; cursor: pointer; font-size: 0.9rem; font-weight: 600; transition: background 0.2s; border-right: 1px solid #eee; }
@@ -160,7 +163,9 @@
         .slide-counter { padding: 12px 20px; background: #fafafa; color: #666; font-family: monospace; font-size: 1rem; border-right: 1px solid #eee; display: flex; align-items: center; }
         .slide-footer { position: absolute; bottom: 30px; left: 80px; color: #aaa; font-size: 0.8rem; letter-spacing: 1px; }
     </style>
-</head>
+<!-- Code injected by Five-server -->
+  <script async data-id="five-server" data-file="c:\Users\luisn\OneDrive\Escritorio\Marcelo-main\index.html" type="application/javascript" src="/fiveserver.js"></script>
+  </head>
 <body>
     <div class="slide-container">
         
@@ -288,6 +293,7 @@
                             <div class="desc-title" style="color:var(--accent-green);">INCOMPRESIBLE</div>
                             <div class="desc-text">Entrada = Salida. No hay fuentes ni sumideros. El campo es solenoidal (ej. campos magnéticos).</div>
                         </div>
+                        <button class="reset-btn" id="btn-reset-physics" onclick="resetPhysics()" title="Reiniciar simulador">RESET SIMULADOR</button>
                     </div>
                     <div class="viz-col"><div class="viz-overlay" id="viz-label" style="border-left-color: var(--accent-red);">MODO: FUENTE</div><div id="canvas-physics" style="width: 100%; height: 100%;"></div></div>
                 </div>
@@ -397,7 +403,7 @@
         <div class="slide slide-11">
             <div class="header-bar"></div><div class="grid-background"></div>
             <div class="content">
-                <h2 class="section-title">Ejercicio 11.1: Flujo a través de un Cilindro 🎯</h2>
+                <h2 class="section-title">Ejercicio 11.1: Flujo a través de un Cilindro</h2>
                 <div class="definition-grid">
                     <div class="left-content" style="overflow-y: auto; max-height: 550px; padding-right: 15px; z-index: 10;">
                         <div class="def-text-block">
@@ -452,7 +458,9 @@
         <div class="slide slide-12">
             <div class="header-bar"></div><div class="grid-background"></div>
             <div class="content">
-                <h2 class="section-title">Ejercicio 12.1: Aplicación a Superficie Abierta (Cono) 💡</h2>
+                <h2 class="section-title">Ejercicio 12.1: Aplicación a Superficie Abierta (Cono)
+                    
+                </h2>
                 <div class="definition-grid">
                     <div class="left-content" style="overflow-y: auto; max-height: 550px; padding-right: 15px;">
                         <div class="def-text-block">
@@ -537,7 +545,6 @@
 
         function showSlide(n) {
             document.querySelectorAll('.slide').forEach(s => s.classList.remove('active'));
-            const slideIndex = (n > 12) ? 11 : n - 1; 
             if (n >= 1 && n <= totalSlides) {
                 document.querySelectorAll('.slide')[n-1].classList.add('active');
                 currentSlide = n;
@@ -563,7 +570,7 @@
 
         document.addEventListener('DOMContentLoaded', () => {
             renderMathInElement(document.body, {delimiters: [{left: "$$", right: "$$", display: true}, {left: "$", right: "$", display: false}]});
-            showSlide(10); // Empieza en la diapositiva de ejemplo práctico (Slide 10) para visualización inmediata.
+            showSlide(1); // Empieza en la primera diapositiva
         });
 
         // --- 3D FUNCTIONS ---
@@ -623,6 +630,24 @@
             else if(s==='sink'){el.classList.add('active-sink'); l.innerText="MODO: SUMIDERO"; l.style.borderLeftColor="#002855";}
             else{el.classList.add('active-zero'); l.innerText="MODO: INCOMPRESIBLE"; l.style.borderLeftColor="#2E7D32";}
         };
+
+        function resetPhysics() {
+            // Re-inicializa las partículas según el estado actual (flowState)
+            if(!particles || !particles.geometry) return;
+            const pos = particles.geometry.attributes.position.array;
+            for(let i=0; i<particleCount; i++) {
+                // pasar "true" para forzar una distribución inicial más amplia
+                resetParticle(i, pos, true);
+            }
+            particles.geometry.attributes.position.needsUpdate = true;
+
+            // Indicador visual breve
+            const l = document.getElementById('viz-label');
+            if(l) {
+                l.style.opacity = '0.95';
+                setTimeout(()=>{ l.style.opacity = '1'; }, 150);
+            }
+        }
 
         function initAdditivityViz() {
             const c = document.getElementById('canvas-additivity'); if(!c) return;
