@@ -5,7 +5,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Teorema de Divergencia de Gauss - Presentación Completa</title>
     
-    <!-- Librerías -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
     <script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
@@ -116,19 +115,28 @@
         .relation-label { font-weight: 700; font-size: 0.75rem; text-transform: uppercase; display: block; margin-bottom: 4px; color: #004488; }
 
         /* SLIDE 4 & 6-11: DEFINICIONES Y PROPIEDADES */
-        .definition-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; align-items: start; height: 90%; }
+        .definition-grid { 
+            display: grid; 
+            grid-template-columns: 1fr 1fr; /* Mantiene dos columnas de igual ancho */
+            gap: 50px; 
+            align-items: start; 
+            height: 90%; 
+        }
         .def-text-block { font-size: 1.05rem; line-height: 1.7; color: #333; text-align: justify; }
         .main-formula { background: var(--ieee-blue); color: white; padding: 25px; margin: 30px 0; text-align: center; border-radius: 2px; box-shadow: 0 10px 20px rgba(0,40,85,0.15); }
         .divergence-details { background: #f5f5f5; border-left: 4px solid var(--ieee-light-blue); padding: 20px; margin-top: 25px; }
         .canvas-container { width: 100%; height: 400px; background: #fcfcfc; border: 1px solid #e0e0e0; display: flex; flex-direction: column; position: relative; overflow: hidden;}
         .canvas-label { padding: 10px; background: #f0f0f0; border-top: 1px solid #e0e0e0; text-align: center; font-size: 0.85rem; color: #666; font-style: italic; }
         .note-box { margin-top: 20px; background: #fff8e1; padding: 15px; font-size: 0.9rem; color: #5d4037; border: 1px solid #ffe0b2; border-radius: 4px; }
-
-        /* ESTILOS PARA EJEMPLO DE CÁLCULO (SLIDES 10-11) */
+        
+        /* ESTILOS PARA EJEMPLO DE CÁLCULO (SLIDES 10-12) */
+        /* Asegurar que el contenido del lado izquierdo esté siempre al frente y con scroll si es necesario */
+        .left-content { z-index: 10; overflow-y: auto; max-height: 550px; padding-right: 15px;}
         .calc-step { margin-bottom: 20px; border-left: 4px solid var(--ieee-light-blue); padding-left: 15px; }
         .step-label { font-weight: 700; color: var(--ieee-blue); text-transform: uppercase; font-size: 0.9rem; margin-bottom: 5px; }
         .step-content { font-size: 1.1rem; color: #333; }
         .result-box { background: var(--ieee-blue); color: white; padding: 15px; margin-top: 20px; font-weight: bold; text-align: center; border-radius: 4px; }
+
 
         /* SLIDE 5: INTERACTIVO */
         .interactive-layout { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: 40px; height: 90%; }
@@ -156,8 +164,7 @@
 <body>
     <div class="slide-container">
         
-        <!-- Slide 1: Portada -->
-        <div class="slide slide-1 active">
+        <div class="slide slide-1">
             <div class="header-bar"></div><div class="grid-background"></div><div class="tech-deco deco-top-right"></div><div class="tech-deco deco-bottom-left"></div>
             <div class="content">
                 <h1 class="title-main"><strong>Teorema de Divergencia</strong><br>de Gauss</h1>
@@ -168,10 +175,9 @@
                     <div class="professor-name">Marcelo Alvarez Hernández</div>
                 </div>
             </div>
-            <div class="slide-footer">01 / 11</div>
+            <div class="slide-footer">01 / 12</div>
         </div>
 
-        <!-- Slide 2: Integrantes -->
         <div class="slide slide-2">
             <div class="header-bar"></div><div class="grid-background"></div>
             <div class="content">
@@ -186,10 +192,9 @@
                     </tbody>
                 </table>
             </div>
-            <div class="slide-footer">02 / 11</div>
+            <div class="slide-footer">02 / 12</div>
         </div>
 
-        <!-- Slide 3: Relación Curricular (VERSIÓN DETALLADA) -->
         <div class="slide slide-3">
             <div class="header-bar"></div><div class="grid-background"></div>
             <div class="content">
@@ -241,10 +246,9 @@
                     </div>
                 </div>
             </div>
-            <div class="slide-footer">03 / 11</div>
+            <div class="slide-footer">03 / 12</div>
         </div>
 
-        <!-- Slide 4: Definición Formal -->
         <div class="slide slide-4">
             <div class="header-bar"></div><div class="grid-background"></div>
             <div class="content">
@@ -260,10 +264,9 @@
                     </div>
                 </div>
             </div>
-            <div class="slide-footer">04 / 11</div>
+            <div class="slide-footer">04 / 12</div>
         </div>
 
-        <!-- Slide 5: Simulador Interactivo -->
         <div class="slide slide-5">
             <div class="header-bar"></div><div class="grid-background"></div>
             <div class="content">
@@ -289,10 +292,9 @@
                     <div class="viz-col"><div class="viz-overlay" id="viz-label" style="border-left-color: var(--accent-red);">MODO: FUENTE</div><div id="canvas-physics" style="width: 100%; height: 100%;"></div></div>
                 </div>
             </div>
-            <div class="slide-footer">05 / 11</div>
+            <div class="slide-footer">05 / 12</div>
         </div>
 
-        <!-- Slide 6: Aditividad -->
         <div class="slide slide-6">
             <div class="header-bar"></div><div class="grid-background"></div>
             <div class="content">
@@ -308,10 +310,9 @@
                     </div>
                 </div>
             </div>
-            <div class="slide-footer">06 / 11</div>
+            <div class="slide-footer">06 / 12</div>
         </div>
 
-        <!-- Slide 7: Linealidad -->
         <div class="slide slide-7">
             <div class="header-bar"></div><div class="grid-background"></div>
             <div class="content">
@@ -327,10 +328,9 @@
                     </div>
                 </div>
             </div>
-            <div class="slide-footer">07 / 11</div>
+            <div class="slide-footer">07 / 12</div>
         </div>
 
-        <!-- Slide 8: Regla del Producto (GRÁFICA ARREGLADA) -->
         <div class="slide slide-8">
             <div class="header-bar"></div><div class="grid-background"></div>
             <div class="content">
@@ -346,10 +346,9 @@
                     </div>
                 </div>
             </div>
-            <div class="slide-footer">08 / 11</div>
+            <div class="slide-footer">08 / 12</div>
         </div>
 
-        <!-- Slide 9: Producto Vectorial -->
         <div class="slide slide-9">
             <div class="header-bar"></div><div class="grid-background"></div>
             <div class="content">
@@ -365,16 +364,15 @@
                     </div>
                 </div>
             </div>
-            <div class="slide-footer">09 / 11</div>
+            <div class="slide-footer">09 / 12</div>
         </div>
 
-        <!-- Slide 10: Ejemplo de Cálculo 2D -->
-        <div class="slide slide-10">
+        <div class="slide slide-10 active"> 
             <div class="header-bar"></div><div class="grid-background"></div>
             <div class="content">
                 <h2 class="section-title">Cálculo e Interpretación: Ejemplo Práctico</h2>
                 <div class="definition-grid">
-                    <div class="left-content">
+                    <div class="left-content" style="overflow-y: hidden; max-height: unset; padding-right: 15px;">
                         <div class="def-text-block" style="margin-bottom: 20px;">
                             <strong>PROBLEMA:</strong> Dado el campo $\vec{v}(x,y) = (x^2 - y^2)\mathbf{i} + 2xy\mathbf{j}$, calcula la divergencia y determina si el punto $(1,2)$ es fuente o sumidero.
                         </div>
@@ -393,58 +391,131 @@
                     </div>
                 </div>
             </div>
-            <div class="slide-footer">10 / 11</div>
+            <div class="slide-footer">10 / 12</div>
         </div>
 
-        <!-- Slide 11: Ejercicio 1 (SCROLL ADDED) -->
         <div class="slide slide-11">
             <div class="header-bar"></div><div class="grid-background"></div>
             <div class="content">
-                <h2 class="section-title">Ejercicio 11.1: Aplicación del Teorema</h2>
+                <h2 class="section-title">Ejercicio 11.1: Flujo a través de un Cilindro 🎯</h2>
                 <div class="definition-grid">
-                    <div class="left-content" style="overflow-y: auto; max-height: 550px; padding-right: 15px;">
+                    <div class="left-content" style="overflow-y: auto; max-height: 550px; padding-right: 15px; z-index: 10;">
                         <div class="def-text-block">
-                            <strong>Enunciado:</strong> Calcular $\iint_S (x^2, y^2, z^2) \cdot dS$ donde $S$ es la porción del cono $x^2+y^2=z^2$ para $z \in [0,1]$ con vectores normales exteriores.
+                            <strong>Enunciado:</strong> Utilice el Teorema de la Divergencia de Gauss para evaluar la integral de superficie (Flujo Saliente) del campo $\vec{F}(x,y,z) = x^2 \mathbf{i} + y^2 \mathbf{j} + z^2 \mathbf{k}$ sobre la superficie cerrada $S$ del cilindro sólido $E$ definido por $x^2+y^2 \le 9$, con $0 \le z \le 4$.
                         </div>
                         
                         <div class="calc-step">
-                            <div class="step-label">Estrategia: Teorema de Gauss</div>
+                            <div class="step-label">Paso 1: Calcular la Divergencia ($\nabla \cdot \vec{F}$)</div>
+                            <div class="step-content">
+                                $$\nabla \cdot \vec{F} = \frac{\partial}{\partial x}(x^2) + \frac{\partial}{\partial y}(y^2) + \frac{\partial}{\partial z}(z^2) = 2x + 2y + 2z$$
+                                **Teorema de Gauss:** $\iint_S \vec{F} \cdot \vec{n} \, dS = \iiint_E (2x + 2y + 2z) \, dV$
+                            </div>
+                        </div>
+
+                        <div class="calc-step">
+                            <div class="step-label">Paso 2: Establecer la Integral Triple en Coordenadas Cilíndricas</div>
                             <div class="step-content" style="font-size: 0.95rem;">
-                                La superficie $S$ es abierta. Para aplicar Gauss, cerramos el volumen $V$ añadiendo la tapa superior (disco $D$ en $z=1$).
+                                La región $E$ (cilindro) se describe mejor como:
+                                <ul>
+                                    <li>$0 \le r \le 3$ (Radio $R=\sqrt{9}=3$)</li>
+                                    <li>$0 \le \theta \le 2\pi$ (Cilindro completo)</li>
+                                    <li>$0 \le z \le 4$ (Altura)</li>
+                                </ul>
+                                Transformación: $x = r \cos \theta$, $y = r \sin \theta$, $dV = r \, dz \, dr \, d\theta$.
+                                
+                                $$\iiint_E (2x + 2y + 2z) \, dV = \int_0^{2\pi} \int_0^3 \int_0^4 (2r\cos\theta + 2r\sin\theta + 2z) \, r \, dz \, dr \, d\theta$$
+                            </div>
+                        </div>
+
+                        <div class="calc-step">
+                            <div class="step-label">Paso 3: Resolver la Integral</div>
+                            <div class="step-content" style="font-size: 0.95rem;">
+                                La integral se separa:
+                                $$ I = \int_0^{2\pi} \int_0^3 \int_0^4 (2r^2 \cos\theta + 2r^2 \sin\theta) \, dz \, dr \, d\theta + \int_0^{2\pi} \int_0^3 \int_0^4 2zr \, dz \, dr \, d\theta $$
+                                **Parte 1 ($2x+2y$):** $\int_0^{2\pi} (\cos\theta + \sin\theta) \, d\theta = 0$.
+                                **Parte 2 ($2z$):** $I_2 = (2\pi) \cdot (\frac{9}{2}) \cdot (16) = 144\pi$
+                            </div>
+                        </div>
+                        <div class="result-box">FLUXO TOTAL: $\iint_S \vec{F} \cdot \vec{n} \, dS = 144\pi$</div>
+                    </div>
+                    <div class="right-content">
+                        <div class="canvas-container">
+                            <div id="canvas-ex-cylinder" style="width:100%; height:100%;"></div>
+                            <div class="canvas-label">Fig 8. Cilindro Sólido $x^2+y^2 \le 9$, $0 \le z \le 4$.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="slide-footer">11 / 12</div>
+        </div>
+
+        <div class="slide slide-12">
+            <div class="header-bar"></div><div class="grid-background"></div>
+            <div class="content">
+                <h2 class="section-title">Ejercicio 12.1: Aplicación a Superficie Abierta (Cono) 💡</h2>
+                <div class="definition-grid">
+                    <div class="left-content" style="overflow-y: auto; max-height: 550px; padding-right: 15px;">
+                        <div class="def-text-block">
+                            <strong>Enunciado:</strong> Calcular $\iint_S \vec{F} \cdot d\vec{S}$ donde $\vec{F} = (x^2, y^2, z^2)$ y $S$ es la porción del cono $z = \sqrt{x^2+y^2}$ para $z \in [0,1]$ con vectores normales hacia afuera.
+                        </div>
+                        
+                        <div class="calc-step">
+                            <div class="step-label">Estrategia: Teorema de Gauss (Superficie Cerrada)</div>
+                            <div class="step-content" style="font-size: 0.95rem;">
+                                $S$ es abierta. Cerramos el volumen $V$ con la tapa superior ($D$: disco $x^2+y^2 \le 1$ en $z=1$).
                                 $$ \iint_{S \cup D} \vec{F} \cdot d\vec{S} = \iiint_V (\nabla \cdot \vec{F}) dV $$
                                 $$ \iint_S = \iiint_V (\nabla \cdot \vec{F}) dV - \iint_D \vec{F} \cdot d\vec{S} $$
                             </div>
                         </div>
 
                         <div class="calc-step">
-                            <div class="step-label">1. Divergencia</div>
+                            <div class="step-label">1. Divergencia e Integral Triple</div>
                             <div class="step-content" style="font-size: 0.95rem;">
-                                $\nabla \cdot (x^2, y^2, z^2) = 2x + 2y + 2z$.
+                                **Divergencia:** $\nabla \cdot \vec{F} = 2x + 2y + 2z$.
+                                **Límites (Cilíndricas):** $0 \le r \le z$, $0 \le z \le 1$, $0 \le \theta \le 2\pi$.
+                                $$ I_V = \int_0^{2\pi} \int_0^1 \int_0^z 2z r \, dr \, dz \, d\theta = \frac{\pi}{2} $$
                             </div>
                         </div>
+
+                        <div class="calc-step">
+                            <div class="step-label">2. Integral de Superficie sobre la Tapa $D$</div>
+                            <div class="step-content" style="font-size: 0.95rem;">
+                                En $D$: $z=1$, $\vec{n} = \mathbf{k}$ (saliente), $d\vec{S} = \mathbf{k} \, dA$.
+                                $\vec{F} \cdot \vec{n} = 1$.
+                                $$ \iint_D \vec{F} \cdot d\vec{S} = \pi $$
+                            </div>
+                        </div>
+
+                        <div class="calc-step">
+                            <div class="step-label">3. Flujo a través del Cono $S$</div>
+                            <div class="step-content" style="font-size: 0.95rem;">
+                                $$ \iint_S \vec{F} \cdot d\vec{S} = I_V - \iint_D \vec{F} \cdot d\vec{S} = \frac{\pi}{2} - \pi = -\frac{\pi}{2} $$
+                            </div>
+                        </div>
+                        <div class="result-box">RESULTADO: $\iint_S \vec{F} \cdot \vec{n} \, dS = -\frac{\pi}{2}$</div>
                     </div>
                     <div class="right-content">
                         <div class="canvas-container">
                             <div id="canvas-ex11" style="width:100%; height:100%;"></div>
-                            <div class="canvas-label">Fig 8. Superficie del Cono (Azul) y Tapa de Cierre (Roja).</div>
+                            <div class="canvas-label">Fig 9. Superficie del Cono (Azul) y Tapa de Cierre (Roja).</div>
                         </div>
                     </div>
                 </div>
             </div>
-            <div class="slide-footer">11 / 11</div>
+            <div class="slide-footer">12 / 12</div>
         </div>
 
     </div>
 
     <div class="navigation">
         <button class="nav-btn" onclick="changeSlide(-1)">ANTERIOR</button>
-        <span class="slide-counter"><span id="curr-slide-num">1</span> / 11</span>
+        <span class="slide-counter"><span id="curr-slide-num">1</span> / 12</span>
         <button class="nav-btn" onclick="changeSlide(1)">SIGUIENTE</button>
     </div>
 
     <script>
         let currentSlide = 1;
-        const totalSlides = 11;
+        const totalSlides = 12; 
         
         let renderer, scene, camera, sphere, arrows; // S4
         let pRenderer, pScene, pCamera, particles; // S5
@@ -453,7 +524,9 @@
         let sRenderer, sScene, sCamera; // S8
         let cRenderer, cScene, cCamera; // S9
         let exRenderer, exScene, exCamera; // S10
-        let ex11Renderer, ex11Scene, ex11Camera; // S11
+        let exCylinderRenderer, exCylinderScene, exCylinderCamera; // S11 (Nuevo)
+        let ex11Renderer, ex11Scene, ex11Camera; // S12 (Antes S11)
+        
         let flowState = 'source'; 
         const particleCount = 1000;
 
@@ -464,8 +537,12 @@
 
         function showSlide(n) {
             document.querySelectorAll('.slide').forEach(s => s.classList.remove('active'));
-            document.querySelectorAll('.slide')[n-1].classList.add('active');
-            currentSlide = n;
+            const slideIndex = (n > 12) ? 11 : n - 1; 
+            if (n >= 1 && n <= totalSlides) {
+                document.querySelectorAll('.slide')[n-1].classList.add('active');
+                currentSlide = n;
+            }
+
             document.getElementById('curr-slide-num').innerText = currentSlide;
 
             if (n===4 && !renderer) setTimeout(initGaussViz, 100);
@@ -475,7 +552,8 @@
             if (n===8 && !sRenderer) setTimeout(initScalarViz, 100);
             if (n===9 && !cRenderer) setTimeout(initCrossViz, 100);
             if (n===10 && !exRenderer) setTimeout(initExampleViz, 100);
-            if (n===11 && !ex11Renderer) setTimeout(initExercise11Viz, 100);
+            if (n===11 && !exCylinderRenderer) setTimeout(initExerciseCylinderViz, 100); 
+            if (n===12 && !ex11Renderer) setTimeout(initExerciseConeViz, 100); 
         }
 
         document.addEventListener('keydown', (e) => {
@@ -485,7 +563,7 @@
 
         document.addEventListener('DOMContentLoaded', () => {
             renderMathInElement(document.body, {delimiters: [{left: "$$", right: "$$", display: true}, {left: "$", right: "$", display: false}]});
-            showSlide(1);
+            showSlide(10); // Empieza en la diapositiva de ejemplo práctico (Slide 10) para visualización inmediata.
         });
 
         // --- 3D FUNCTIONS ---
@@ -588,7 +666,7 @@
             sRenderer.setSize(c.clientWidth, c.clientHeight); 
             c.innerHTML=''; 
             c.appendChild(sRenderer.domElement);
-            
+
             // Iluminación
             sScene.add(new THREE.AmbientLight(0xffffff,0.6)); 
             const dl = new THREE.DirectionalLight(0xffffff,0.8); dl.position.set(5,5,5); sScene.add(dl);
@@ -695,9 +773,50 @@
                 exRenderer.render(exScene, exCamera); 
             })();
         }
+        
+        // NUEVA FUNCIÓN: VISUALIZACIÓN DEL CILINDRO (S11)
+        function initExerciseCylinderViz() {
+            const c = document.getElementById('canvas-ex-cylinder'); if(!c) return;
+            exCylinderScene = new THREE.Scene(); exCylinderScene.background=new THREE.Color(0xfcfcfc);
+            exCylinderCamera = new THREE.PerspectiveCamera(45, c.clientWidth/c.clientHeight, 0.1, 100); 
+            exCylinderCamera.position.set(5, 5, 5); exCylinderCamera.lookAt(0, 2, 0); // Altura 4, centro en z=2
+            exCylinderRenderer = new THREE.WebGLRenderer({antialias:true}); 
+            exCylinderRenderer.setSize(c.clientWidth, c.clientHeight); c.innerHTML=''; c.appendChild(exCylinderRenderer.domElement);
+            
+            exCylinderScene.add(new THREE.AmbientLight(0xffffff,0.6));
+            exCylinderScene.add(new THREE.DirectionalLight(0xffffff,0.8));
 
-        // SLIDE 11: EJERCICIO 1 (CONO)
-        function initExercise11Viz() {
+            // Cilindro: Radio 3, Altura 4
+            const cylinderGeo = new THREE.CylinderGeometry(3, 3, 4, 32); 
+            cylinderGeo.translate(0, 2, 0); // Centrar a la altura 2
+            
+            const cylinderMat = new THREE.MeshPhongMaterial({color: 0x00629B, transparent: true, opacity: 0.2, side: THREE.DoubleSide});
+            const cylinder = new THREE.Mesh(cylinderGeo, cylinderMat);
+            exCylinderScene.add(cylinder);
+
+            // Tapa superior (Z=4, Y=4 en three.js)
+            const lidTopGeo = new THREE.CircleGeometry(3, 32);
+            lidTopGeo.rotateX(-Math.PI/2); 
+            lidTopGeo.translate(0, 4, 0); 
+            const lidTopMat = new THREE.MeshPhongMaterial({color: 0xD32F2F, transparent: true, opacity: 0.7, side: THREE.DoubleSide});
+            const lidTop = new THREE.Mesh(lidTopGeo, lidTopMat);
+            exCylinderScene.add(lidTop);
+            
+            // Tapa inferior (Z=0, Y=0 en three.js)
+            const lidBottomGeo = new THREE.CircleGeometry(3, 32);
+            lidBottomGeo.rotateX(-Math.PI/2); 
+            const lidBottomMat = new THREE.MeshPhongMaterial({color: 0xD32F2F, transparent: true, opacity: 0.7, side: THREE.DoubleSide});
+            const lidBottom = new THREE.Mesh(lidBottomGeo, lidBottomMat);
+            exCylinderScene.add(lidBottom);
+
+            // Ejes
+            exCylinderScene.add(new THREE.AxesHelper(5));
+
+            (function a(){ requestAnimationFrame(a); exCylinderScene.rotation.y+=0.005; exCylinderRenderer.render(exCylinderScene, exCylinderCamera); })();
+        }
+
+        // SLIDE 12: EJERCICIO 1 (CONO) (Función renombrada)
+        function initExerciseConeViz() {
             const c = document.getElementById('canvas-ex11'); if(!c) return;
             ex11Scene = new THREE.Scene(); ex11Scene.background=new THREE.Color(0xfcfcfc);
             ex11Camera = new THREE.PerspectiveCamera(45, c.clientWidth/c.clientHeight, 0.1, 100); 
